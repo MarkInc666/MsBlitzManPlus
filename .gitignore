@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+
+settings.json
+assets/MAPS/tempmaps.bin
+assets/IMAGES/temppal.bmp
