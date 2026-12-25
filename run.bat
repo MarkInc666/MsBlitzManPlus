@@ -1,12 +1,20 @@
 @echo off
+setlocal
 cd /d "%~dp0"
-if not exist .venv\Scripts\python.exe py -m venv .venv
-if errorlevel 1 goto fail
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-if errorlevel 1 goto fail
-.venv\Scripts\python.exe main.py
-if errorlevel 1 goto fail
+title MsBlitzMan Plus
+if not exist ".venv\Scripts\python.exe" goto setup
+".venv\Scripts\python.exe" -c "import pygame" >nul 2>&1
+if errorlevel 1 goto setup
+goto launch
+:setup
+call setup.bat --launcher
+if errorlevel 1 goto failed
+:launch
+".venv\Scripts\python.exe" main.py
+if errorlevel 1 goto failed
 exit /b 0
-:fail
+:failed
+echo.
+echo Unable to launch the game. Review the message above.
 pause
 exit /b 1
